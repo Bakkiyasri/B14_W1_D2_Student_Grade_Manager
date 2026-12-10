@@ -67,7 +67,8 @@ def add_student(students: list[dict]) -> None:
         "mark": mark,
         "grade": grade,
     })
-    print(f"Added {name} (Mark: {mark:g}, Grade: {grade}).\n")
+    name = name.upper()
+    print(f"\tAdded Student profile for: {name} (Mark: {mark:g}, Grade: {grade}).\n")
 
 
 """Print an aligned table of all students along with class statistics."""
@@ -81,11 +82,11 @@ def show_results(students: list[dict]) -> None:
     name_width = max(len("Name"), max(len(s["name"]) for s in students)) + 2
 
     print("\n" + "-" * (name_width + 16))
-    print(f"{'Name':^{name_width}} {'Mark':^6}   {'Grade':^5}")
+    print(f"{'Name':<{name_width}} {'Mark':^6}   {'Grade':^5}")
     print("-" * (name_width + 16))
 
     for student in students:
-        print(f"{student['name']:^{name_width}} {student['mark']:^6.2f}   {student['grade']:^5}")
+        print(f"{student['name'].upper():<{name_width}} {student['mark']:^6.2f}   {student['grade']:^5}")
 
     print("-" * (name_width + 16))
 
@@ -102,9 +103,11 @@ def main() -> None:
     # A list of dictionaries allows multiple students with the exact same name
     students: list[dict] = []
 
-    print("=== Student Grade Manager ===")
+    print("*** Student Grade Manager ***")
 
     while True:
+        print("Menu:")
+        print("================")
         print("1. Add student")
         print("2. Show results")
         print("3. Quit")
@@ -116,7 +119,7 @@ def main() -> None:
         elif choice == "2":
             show_results(students)
         elif choice == "3":
-            print("Exiting Grade Manager. Goodbye!")
+            print("***Exiting Grade Manager. Goodbye!***")
             break
         else:
             print("Invalid choice: Please enter 1, 2, or 3.\n")
