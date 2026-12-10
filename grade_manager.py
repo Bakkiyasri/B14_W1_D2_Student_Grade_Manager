@@ -81,11 +81,11 @@ def show_results(students: list[dict]) -> None:
     name_width = max(len("Name"), max(len(s["name"]) for s in students)) + 2
 
     print("\n" + "-" * (name_width + 16))
-    print(f"{'Name':<{name_width}} {'Mark':>6}   {'Grade':^5}")
+    print(f"{'Name':^{name_width}} {'Mark':^6}   {'Grade':^5}")
     print("-" * (name_width + 16))
 
     for student in students:
-        print(f"{student['name']:<{name_width}} {student['mark']:>6.2f}   {student['grade']:^5}")
+        print(f"{student['name']:^{name_width}} {student['mark']:^6.2f}   {student['grade']:^5}")
 
     print("-" * (name_width + 16))
 
